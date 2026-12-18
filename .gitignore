@@ -1,0 +1,8 @@
+node_modules
+dist
+.data
+.env
+.netlify
+.DS_Store
+*.tsbuildinfo
+server/template.generated.ts

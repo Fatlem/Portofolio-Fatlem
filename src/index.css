@@ -1,0 +1,35 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-ground text-ink antialiased; scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-tap-highlight-color: transparent; }
+  body { @apply font-sans text-[17px] leading-relaxed; }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { @apply bg-accent text-ground; }
+  :focus-visible { outline: 2px solid theme("colors.accent"); outline-offset: 3px; }
+  input, textarea, select { color-scheme: dark; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8; }
+  .display { font-stretch: 112%; font-weight: 720; letter-spacing: -0.035em; line-height: 0.98; }
+  .h2 { @apply display text-[clamp(2.25rem,5.4vw,5.25rem)]; }
+  .h3 { font-stretch: 106%; @apply font-semibold tracking-tight; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors duration-200 disabled:opacity-50; }
+  .btn-accent { @apply btn bg-accent text-ground hover:bg-ink; }
+  .btn-quiet { @apply btn bg-lifted text-ink hover:bg-edge; }
+
+  /* CMS */
+  .field { @apply block min-h-11 w-full rounded-md border border-edge bg-ground px-3 py-2 text-[15px] text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none; }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  .abtn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 text-[15px] font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50; }
+  .abtn-primary { @apply abtn bg-accent text-ground hover:bg-beige; }
+  .abtn-quiet { @apply abtn bg-lifted text-ink hover:bg-edge; }
+  .abtn-danger { @apply abtn bg-danger text-ground hover:bg-ink; }
+  .icon-btn { @apply grid h-10 w-10 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-lifted hover:text-ink disabled:pointer-events-none disabled:opacity-30; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
