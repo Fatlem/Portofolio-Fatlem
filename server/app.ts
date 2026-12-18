@@ -12,7 +12,7 @@ import { migrate, type Db } from "./db";
 import { insertRow, updateRow } from "./rows";
 
 const COOKIE = "fatlem_session";
-const MAX_UPLOAD = 4 * 1024 * 1024; // batas aman payload Netlify Functions
+const MAX_UPLOAD = 4 * 1024 * 1024; // batas aman payload function Vercel (4,5 MB) dan Netlify
 const GENERIC = "Terjadi kesalahan di server. Coba lagi.";
 
 type Env = { Variables: { db: Db; adminId: number; email: string } };

@@ -4,7 +4,7 @@ Portfolio Faathir El Tasleem dengan laptop 3D interaktif dan CMS. Semua isi webs
 
 ## Menjalankan di komputer
 
-Butuh Node.js 20.19 atau lebih baru.
+Butuh Node.js 22 atau lebih baru.
 
 ```bash
 npm install
@@ -22,6 +22,16 @@ Tidak perlu memasang database. Di komputer lokal, data tersimpan otomatis di fol
 | `npm run build` | Build produksi ke `dist/` |
 | `npm run preview` | Menjalankan hasil build, termasuk CMS |
 | `npm run admin:reset -- email@kamu.com password-baru` | Lupa password |
+
+## Deploy ke Vercel
+
+1. Di Vercel pilih **Add New > Project**, lalu import repository ini. Pengaturan build tidak perlu diubah.
+2. Buka project-nya, tab **Storage**, pilih **Create Database > Neon**, region **Singapore**, lalu hubungkan ke project. `DATABASE_URL` terisi otomatis.
+3. Di **Settings > Environment Variables**, tambahkan `ADMIN_EMAIL` dan `ADMIN_PASSWORD` (minimal 10 karakter, jangan dipakai di tempat lain).
+4. **Redeploy**, buka `/admin`, login, lalu ganti password di menu Akun. Setelah itu `ADMIN_PASSWORD` boleh dihapus dari Vercel.
+5. Di **Pengaturan Website**, isi Alamat website dengan domain kamu.
+
+Tanpa database, website tetap tampil dengan konten bawaan, tetapi CMS dan form kontak belum aktif. Setiap `git push` ke `main` otomatis di-deploy ulang.
 
 ## Deploy ke Netlify
 
@@ -69,6 +79,7 @@ src/admin/           Dashboard CMS
 shared/schema.ts     Aturan validasi, dipakai form dan API
 shared/defaults.ts   Konten awal + cadangan bila database mati
 server/              API, login, migration, upload
+server/vercel.ts     Pintu masuk backend di Vercel
 netlify/functions/   Pintu masuk backend di Netlify
 public/models/       laptop.glb, model yang dipakai website (dikompres)
 design/              laptop-editable.glb, versi tanpa kompresi untuk dibuka di Blender

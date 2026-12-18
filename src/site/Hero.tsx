@@ -3,20 +3,17 @@ import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useContent } from "../lib/content";
+import { Cover } from "./Cover";
 import { ease, FitText, Magnetic, useMedia } from "./ui";
 
 // Three.js diunduh terpisah supaya teks hero langsung tampil.
 const Laptop = lazy(() => import("./Laptop"));
 
-/** WebGL mati atau model gagal dimuat: halaman tetap utuh tanpa laptop. */
-class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
+/** WebGL mati atau model gagal dimuat: pakai gambar biasa supaya halaman tetap utuh. */
+class Guard extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  render() {
-    return this.state.failed ? (
-      <img src="/images/laptop-fallback.webp" alt="Laptop menampilkan portfolio" className="absolute bottom-[38%] right-0 w-full md:bottom-[4%] md:w-[54%]" />
-    ) : this.props.children;
-  }
+  render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
 const INTRO = 80;
@@ -94,7 +91,13 @@ export function Hero() {
         </motion.div>
 
         <div className="absolute inset-0">
-          <Guard><Suspense fallback={<Loading value={0} />}><Laptop progress={p} intro={intro} slide={slide} slides={shown} slot={slot} front={front} narrow={narrow} still={still} /></Suspense></Guard>
+          <Guard fallback={current ? (
+            <div className="absolute inset-x-0 top-[10%] grid place-items-center px-5" style={{ bottom: `${front * 100 + 3}%` }}>
+              <div key={current.id} className="aspect-[16/10] max-h-full w-full max-w-4xl overflow-hidden rounded-lg bg-lifted" style={narrow ? { width: "100%" } : { width: "auto", height: "100%" }}>
+                {current.thumbnail ? <img src={current.thumbnail} alt={`Tampilan ${current.title}`} className="h-full w-full object-cover object-top" /> : <Cover project={current} />}
+              </div>
+            </div>
+          ) : <img src="/images/laptop-fallback.webp" alt="Laptop menampilkan portfolio" className="absolute bottom-[38%] right-0 w-full md:bottom-[4%] md:w-[54%]" />}><Suspense fallback={<Loading value={0} />}><Laptop progress={p} intro={intro} slide={slide} slides={shown} slot={slot} front={front} narrow={narrow} still={still} /></Suspense></Guard>
         </div>
 
         <motion.div ref={bottom} style={tall ? { y: textY, opacity: textO, visibility: gone } : {}} className="pointer-events-none absolute inset-x-0 bottom-0 z-10">

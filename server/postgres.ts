@@ -2,7 +2,11 @@ import postgres from "postgres";
 import type { Db } from "./db";
 
 /** Koneksi produksi: Supabase, Neon, Netlify Database, atau Postgres mana pun. */
-export async function connectPostgres(url: string): Promise<Db> {
+export async function connectPostgres(raw: string): Promise<Db> {
+  // Buang parameter khusus Neon/Supabase yang akan ditolak server bila diteruskan sebagai opsi koneksi.
+  const u = new URL(raw);
+  for (const k of ["channel_binding", "supa", "pgbouncer"]) u.searchParams.delete(k);
+  const url = u.toString();
   const isLocal = /@(localhost|127\.0\.0\.1)/.test(url);
   const sql = postgres(url, {
     max: 4,
