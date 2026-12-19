@@ -1,5 +1,6 @@
+import { PartnerMark } from "./PartnerMark";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { CalendarDays, Maximize2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Certificate } from "../../shared/schema";
 import { useContent } from "../lib/content";
@@ -33,32 +34,46 @@ export function Certificates() {
   const list = all ? certificates : certificates.slice(0, 8);
   return (
     <section id="certificates" className="bg-raised py-24 md:py-40">
-      <div className="wrap grid gap-10 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-5">
-          <div className="md:sticky md:top-28">
-            <TextReveal text="Sertifikat" className="h2" />
-            <p className="mt-6 max-w-sm text-lg">{certificates.length} sertifikat kompetensi, pelatihan, dan penghargaan.</p>
-            {certificates.length > 8 && <button type="button" className="btn-quiet mt-6" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Tampilkan lebih sedikit" : "Lihat semua sertifikat"}</button>}
-          </div>
+      <div className="wrap">
+        <div className="cert-heading">
+          <TextReveal text="Sertifikat" className="h2" />
+          <p>{certificates.length} sertifikat kompetensi, pelatihan, dan penghargaan</p>
         </div>
-        <ul className="grid gap-2 md:col-span-7">
+        <ul className="credential-list" id="credential-list">
           <AnimatePresence initial={false}>
-            {list.map((c, i) => {
+            {list.map(c => {
               const body = (
                 <>
-                  <span className="min-w-0 flex-1"><span className="block text-lg font-semibold leading-tight">{c.title}</span><span className="mt-1 block text-[16px] leading-snug">{[c.issuer, c.date].filter(Boolean).join(", ")}</span></span>
-                  {c.image && <img src={c.image} alt="" loading="lazy" className="h-16 w-[5.75rem] shrink-0 rounded object-cover" />}
+                  {c.image ? (
+                    <span className="cert-preview">
+                      <img src={c.image} alt="" loading="lazy" />
+                      <Maximize2 size={17} aria-hidden />
+                    </span>
+                  ) : <PartnerMark kind="certificate" text={[c.title, c.issuer].join(" ")} />}
+                  <span className="credential-info">
+                    {c.date && <span className="cert-date"><CalendarDays size={15} aria-hidden />{c.date}</span>}
+                    <strong>{c.title}</strong>
+                    {c.issuer && <span className="issuer">{c.issuer}</span>}
+                  </span>
                 </>
               );
-              const cls = "flex min-h-[6rem] w-full items-center gap-5 rounded-lg bg-lifted p-4 text-left md:px-6";
               return (
-                <motion.li key={c.id} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }} transition={{ duration: 0.6, ease, delay: (i % 8) * 0.04 }}>
-                  {c.image ? <button type="button" onClick={() => setOpen(c)} aria-label={`Buka sertifikat ${c.title}`} className={`${cls} transition-colors hover:bg-beige hover:text-ground`}>{body}</button> : <div className={cls}>{body}</div>}
+                <motion.li key={c.id} initial={{ y: 12 }} animate={{ y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }}>
+                  {c.image ? <button type="button" onClick={() => setOpen(c)} aria-label={`Buka sertifikat ${c.title}`} className="credential">{body}</button> : <div className="credential">{body}</div>}
                 </motion.li>
               );
             })}
           </AnimatePresence>
         </ul>
+        {certificates.length > 8 && (
+          <div className="mt-10 text-center">
+            <button type="button" className="btn-quiet" aria-controls="credential-list" aria-expanded={all}
+              onClick={() => {
+                if (all) document.getElementById("certificates")?.scrollIntoView();
+                setAll(!all);
+              }}>{all ? "Tampilkan lebih sedikit" : "Lihat semua sertifikat"}</button>
+          </div>
+        )}
       </div>
       {open && <Viewer cert={open} close={() => setOpen(null)} />}
     </section>

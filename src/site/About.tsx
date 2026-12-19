@@ -1,3 +1,4 @@
+import { PartnerMark } from "./PartnerMark";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import type { Experience } from "../../shared/schema";
@@ -7,17 +8,17 @@ import { ease, ImageReveal, Reveal, TextReveal } from "./ui";
 
 function Journey({ rows }: { rows: Experience[] }) {
   return (
-    <ol className="grid gap-2">
-      {rows.map((e, i) => (
-        <motion.li key={e.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.7, ease, delay: i * 0.05 }}
-          className="group grid gap-x-8 gap-y-1 rounded-lg bg-raised p-5 transition-colors duration-300 hover:bg-beige hover:text-ground md:grid-cols-12 md:p-7">
-          <p className="font-medium text-accent transition-colors group-hover:text-ground md:col-span-3 md:text-lg">{periodOf(e) || "Selesai"}</p>
-          <div className="md:col-span-5">
-            <h3 className="h3 text-xl leading-tight md:text-2xl">{e.title}</h3>
-            <p className="mt-1">{[e.organization, e.location].filter(Boolean).join(", ")}</p>
+    <ol className="journey">
+      {rows.map(e => (
+        <li key={e.id}>
+          <span className="journey-period">{periodOf(e) || "Selesai"}</span>
+          <PartnerMark kind={e.kind} text={[e.organization, e.title, e.description, e.location].join(" ")} />
+          <div className="journey-role">
+            <h3 className="h3 text-xl leading-tight lg:text-2xl">{e.title}</h3>
+            <p>{e.organization.endsWith(e.location) ? e.organization : [e.organization, e.location].filter(Boolean).join(", ")}</p>
           </div>
-          {e.description && <p className="mt-2 text-[16px] leading-normal md:col-span-4 md:mt-0">{e.description}</p>}
-        </motion.li>
+          {e.description && <p className="journey-notes">{e.description}</p>}
+        </li>
       ))}
     </ol>
   );
@@ -56,7 +57,7 @@ export function About() {
 
       {rows.length > 0 && (
         <div className="mt-24 md:mt-36">
-          <div className="mb-8 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-6 md:mb-12 lg:flex-row lg:items-end">
             <TextReveal text="Perjalanan saya" className="h2" />
             {tabs.length > 1 && (
               <div role="group" aria-label="Pilih riwayat" className="flex flex-wrap gap-1 text-sm sm:text-base">

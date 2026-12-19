@@ -188,4 +188,14 @@ export const migrations: { id: string; up: string[]; seed?: boolean; run?: (db: 
       }
     },
   },
+  {
+    id: "005_retired_photos",
+    up: [
+      // Hanya ganti referensi ke dua aset lama. Unggahan CMS lain tetap dipakai.
+      `update singletons set value = jsonb_set(value, '{photo}', '"/images/faathir.jpg"'::jsonb), updated_at = now()
+       where key = 'profile' and value->>'photo' in ('/images/profile.webp', '/images/portrait.webp')`,
+      `update singletons set value = jsonb_set(value, '{portrait}', '"/images/wisuda.webp"'::jsonb), updated_at = now()
+       where key = 'profile' and value->>'portrait' in ('/images/profile.webp', '/images/portrait.webp')`,
+    ],
+  },
 ];

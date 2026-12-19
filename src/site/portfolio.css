@@ -98,7 +98,7 @@ html:has(.showcase[open]) { overflow:hidden }
   .intro-foot span { gap:4px; font-size:12px }
   .intro { padding-top:77px }
 }
-@media(min-width:768px) and (max-width:900px) { header nav a { padding-inline:10px !important } }
+@media(min-width:768px) and (max-width:900px) { header nav a { padding-inline:7px !important; font-size:15px } header nav {gap:4px !important} }
 @media(max-width:767px) {
   .contact-nav { margin-left:auto; margin-right:14px; font-size:13px; padding:0 15px }
   header .wrap { height:68px }
@@ -107,4 +107,71 @@ html:has(.showcase[open]) { overflow:hidden }
 @media(max-width:380px) {
   .intro-actions a {font-size:13px; padding-inline:11px}
   .intro-foot span {display:none}
+}
+
+/* Pengalaman dan sertifikasi */
+.partner-mark,.record-symbol,.cert-preview {
+  display:flex; align-items:center; justify-content:center; position:relative;
+  width:100%; aspect-ratio:1.36; overflow:hidden; border-radius:12px;
+}
+.partner-mark { background:#fff; gap:5% }
+.partner-mark img { width:86%; max-width:none; flex:none; transition:transform .4s }
+.partner-mark[data-brand="diskominfo"] img { width:73.5% }
+.partner-mark[data-brand="kemenko-pangan"] { background:#101010; border:1px solid #ffffff25 }
+.partner-mark[data-brand="kemenko-pangan"] img { width:64% }
+.record-symbol { color:#ff925f; background:#ff793e0b; border:1px solid #ff793e35 }
+.journey { border-top:1px solid #ffffff25 }
+.journey li {
+  display:grid; grid-template-columns:19% 11% minmax(0,1.2fr) minmax(0,1fr);
+  align-items:center; column-gap:2.8%; padding:28px 0; border-bottom:1px solid #ffffff25;
+  position:relative; font-size:16px; line-height:1.5;
+}
+.journey li:after {
+  content:""; position:absolute; bottom:-1px; height:1px; width:100%; background:#ff793e;
+  transform:scaleX(0); transform-origin:left; transition:transform .45s;
+}
+.journey li:hover:after { transform:scaleX(1) }
+.journey-period,.cert-date { display:flex; align-items:center; color:#ff965f; font-weight:550; font-size:15px; gap:9px }
+.journey-period:before { content:""; width:7px; height:7px; background:currentColor; border-radius:50%; flex:none }
+.journey-role p,.issuer { color:#beb8b1; margin-top:7px }
+.journey-notes { color:#d5d1cb }
+.cert-heading { display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:48px }
+.cert-heading p { max-width:33ch; color:#cdc6bf; line-height:1.4 }
+.credential-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.credential {
+  display:grid; grid-template-columns:30% 1fr; align-items:center; gap:clamp(18px,1.9vw,30px);
+  width:100%; height:100%; background:#282522; border:1px solid #ffffff18;
+  text-align:left; padding:clamp(18px,1.8vw,30px); border-radius:18px; transition:border-color .3s;
+}
+.credential:hover { border-color:#ff935766 }
+.credential:hover .partner-mark img,.journey li:hover .partner-mark img { transform:scale(1.035) }
+.credential-info { display:grid; min-width:0; overflow-wrap:anywhere }
+.credential-info strong { font-size:clamp(18px,1.48vw,23px); line-height:1.24; letter-spacing:-.025em; font-weight:620 }
+.cert-date { margin-bottom:12px; font-size:14px }
+.issuer { font-size:15px; line-height:1.45 }
+.cert-preview { background:white }
+.cert-preview img { object-fit:contain; height:100%; width:100% }
+.cert-preview svg { color:white; background:#141312db; position:absolute; bottom:5px; right:5px; box-sizing:content-box; padding:7px; border-radius:7px }
+@media(max-width:1100px) {
+  .journey li { grid-template-columns:145px 1fr; gap:6px 24px }
+  .journey .partner-mark,.journey .record-symbol { grid-column:1; grid-row:1/4 }
+  .journey-period,.journey-role,.journey-notes { grid-column:2 }
+  .credential { grid-template-columns:1fr; align-content:start; gap:20px }
+  .credential .partner-mark,.credential .record-symbol,.credential .cert-preview { width:150px }
+}
+@media(max-width:700px) {
+  .credential-list { grid-template-columns:1fr; gap:12px }
+  .cert-heading { flex-direction:column; align-items:start; margin-bottom:26px }
+  .credential { grid-template-columns:33% 1fr; gap:16px; padding:16px }
+  .credential .partner-mark,.credential .record-symbol,.credential .cert-preview { width:100% }
+  .credential-info strong { font-size:17px }
+  .issuer { font-size:14px }
+  .cert-date { font-size:12px; gap:5px; margin-bottom:8px }
+  .journey li { grid-template-columns:1fr; padding-block:24px; gap:10px }
+  .journey .partner-mark,.journey .record-symbol { width:128px; grid-row:1; margin-bottom:6px }
+  .journey-period,.journey-role,.journey-notes { grid-column:1 }
+}
+@media(max-width:365px) {
+  .credential { grid-template-columns:1fr }
+  .credential .partner-mark,.credential .record-symbol,.credential .cert-preview { width:125px }
 }

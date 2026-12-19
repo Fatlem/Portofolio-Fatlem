@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { useContent } from "../lib/content";
 import { ease } from "./ui";
 
-const nav = [["Beranda", "home"], ["Tentang", "about"], ["Keahlian", "skills"], ["Proyek", "projects"], ["Kontak", "contact"]] as const;
+const nav = [["Beranda", "home"], ["Tentang", "about"], ["Keahlian", "skills"], ["Proyek", "projects"], ["Sertifikat", "certificates"], ["Kontak", "contact"]] as const;
 
 function useActive(pathname: string) {
   const [active, setActive] = useState("home");
