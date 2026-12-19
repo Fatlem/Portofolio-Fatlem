@@ -1,3 +1,4 @@
+import { Portrait } from "./Portrait";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Send } from "lucide-react";
 import { useId, useRef, useState, type FormEvent } from "react";
@@ -91,7 +92,7 @@ export function Contact() {
         <div className="mt-12 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             {settings.contact_text && <Reveal><p className="max-w-md text-xl leading-snug md:text-2xl">{settings.contact_text}</p></Reveal>}
-            {profile.photo && <Reveal i={1}><img src={profile.photo} alt={`Foto ${profile.name}`} loading="lazy" className="mt-8 aspect-[4/3] w-full max-w-md object-cover object-top mix-blend-multiply" /></Reveal>}
+            {profile.photo && <Reveal i={1}><div className="mt-5 max-w-sm"><Portrait small /></div></Reveal>}
             <ul className="mt-6 grid gap-1">
               {settings.socials.map((s, i) => (
                 <li key={s.url}>

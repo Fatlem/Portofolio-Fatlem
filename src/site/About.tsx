@@ -35,9 +35,9 @@ export function About() {
 
   return (
     <section id="about" className="wrap py-24 md:py-40">
-      <TextReveal text="About Me" className="h2" />
+      <TextReveal text="Tentang saya" className="h2" />
       <div className="mt-10 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-8">
-        {profile.portrait && <ImageReveal src={profile.portrait} alt={`Foto ${profile.name}`} className="aspect-[4/5] md:col-span-5" imgClass="object-[50%_20%]" />}
+        {profile.portrait && <ImageReveal src={profile.portrait} alt={`Foto ${profile.name}`} className="grad-photo aspect-[4/5] md:col-span-5" imgClass="object-[50%_20%]" />}
         <div className={profile.portrait ? "md:col-span-7 md:pl-8 lg:pl-16" : "md:col-span-12"}>
           <Reveal><p className="h3 text-2xl leading-snug md:text-[2.1rem]">{profile.about_lead}</p></Reveal>
           <div className="mt-8 grid gap-4 text-lg">{pad(profile.about_body).map((p, i) => <Reveal key={i} i={i + 1}><p>{p}</p></Reveal>)}</div>
@@ -57,11 +57,11 @@ export function About() {
       {rows.length > 0 && (
         <div className="mt-24 md:mt-36">
           <div className="mb-8 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">
-            <TextReveal text="Developer Journey" className="h2" />
+            <TextReveal text="Perjalanan saya" className="h2" />
             {tabs.length > 1 && (
-              <div role="group" aria-label="Pilih riwayat" className="flex gap-1">
+              <div role="group" aria-label="Pilih riwayat" className="flex flex-wrap gap-1 text-sm sm:text-base">
                 {tabs.map(([label], i) => (
-                  <button key={label} type="button" aria-pressed={i === tab} onClick={() => setTab(i)} className={`relative min-h-11 px-5 font-semibold transition-colors ${i === tab ? "text-ground" : "hover:text-accent"}`}>
+                  <button key={label} type="button" aria-pressed={i === tab} onClick={() => setTab(i)} className={`relative min-h-11 px-2 sm:px-5 font-semibold transition-colors ${i === tab ? "text-ground" : "hover:text-accent"}`}>
                     {i === tab && <motion.span layoutId="journey" className="absolute inset-0 rounded-full bg-accent" transition={{ duration: 0.45, ease }} />}
                     <span className="relative">{label}</span>
                   </button>

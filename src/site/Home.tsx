@@ -17,7 +17,6 @@ export function Home() {
     const id = requestAnimationFrame(() => {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (!el) return;
-      // Adegan laptop panjang sekali: lompat dulu ke dekat tujuan, sisanya baru scroll halus.
       const top = el.getBoundingClientRect().top;
       if (Math.abs(top) > innerHeight * 2) scrollBy({ top: top - Math.sign(top) * innerHeight * 0.6, behavior: "instant" });
       el.scrollIntoView();

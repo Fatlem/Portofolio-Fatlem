@@ -36,7 +36,7 @@ export function Certificates() {
       <div className="wrap grid gap-10 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-28">
-            <TextReveal text="Certificates" className="h2" />
+            <TextReveal text="Sertifikat" className="h2" />
             <p className="mt-6 max-w-sm text-lg">{certificates.length} sertifikat kompetensi, pelatihan, dan penghargaan.</p>
             {certificates.length > 8 && <button type="button" className="btn-quiet mt-6" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Tampilkan lebih sedikit" : "Lihat semua sertifikat"}</button>}
           </div>

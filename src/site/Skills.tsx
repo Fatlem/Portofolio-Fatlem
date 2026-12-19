@@ -31,7 +31,7 @@ export function Skills() {
   return (
     <section id="skills" className="bg-raised py-24 md:py-40">
       <div className="wrap">
-        <TextReveal text="Skills & Technologies" className="h2" />
+        <TextReveal text="Keahlian dan alat" className="h2" />
         <Reveal i={1}><p className="mt-6 max-w-xl text-lg">Pilih satu teknologi untuk melihat project yang benar-benar memakainya. Panjang garis dihitung dari jumlah project, bukan perkiraan.</p></Reveal>
         <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-8">
           <div className="grid gap-10 lg:col-span-7">

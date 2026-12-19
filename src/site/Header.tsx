@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useContent } from "../lib/content";
 import { ease } from "./ui";
 
-const nav = [["Home", "home"], ["About", "about"], ["Skills", "skills"], ["Projects", "projects"], ["Contact", "contact"]] as const;
+const nav = [["Beranda", "home"], ["Tentang", "about"], ["Keahlian", "skills"], ["Proyek", "projects"], ["Kontak", "contact"]] as const;
 
 function useActive(pathname: string) {
   const [active, setActive] = useState("home");
@@ -61,15 +61,16 @@ export function Header({ pathname }: { pathname: string }) {
           <Link to="/#home" onClick={() => setOpen(false)} aria-label={`${profile.name}, ke awal halaman`} className="flex h-11 items-center">
             <img src={settings.logo || "/logo.png"} alt="" className={`w-auto transition-[height] duration-500 ease-out ${solid ? "h-9" : "h-11"}`} />
           </Link>
-          <nav aria-label="Menu utama" className="hidden gap-1 md:flex">
-            {nav.map(([label, id]) => (
+          <nav aria-label="Menu utama" className="hidden gap-2 md:flex">
+            {nav.slice(0,-1).map(([label, id]) => (
               <Link key={id} to={`/#${id}`} aria-current={active === id ? "true" : undefined}
-                className={`relative flex min-h-11 items-center px-4 font-medium transition-colors ${active === id ? "text-ground" : "text-ink hover:text-accent"}`}>
-                {active === id && <motion.span layoutId="nav-active" className="absolute inset-x-0 inset-y-1 rounded-full bg-accent" transition={{ duration: 0.5, ease }} />}
+                className={`relative flex min-h-11 items-center px-4 font-medium transition-colors ${active === id ? "text-accent" : "text-ink hover:text-accent"}`}>
+                {active === id && <motion.span layoutId="nav-active" className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-accent" transition={{ duration: 0.5, ease }} />}
                 <span className="relative">{label}</span>
               </Link>
             ))}
           </nav>
+          <Link to="/#contact" onClick={()=>setOpen(false)} className="contact-nav">Hubungi saya <ArrowUpRight size={17}/></Link>
           <button type="button" className="-mr-2 grid h-12 w-12 place-items-center md:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Tutup menu" : "Buka menu"} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>

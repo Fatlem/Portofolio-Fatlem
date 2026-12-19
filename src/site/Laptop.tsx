@@ -5,7 +5,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { Project } from "../../shared/schema";
 import { useContent } from "../lib/content";
-import { Loading } from "./Hero";
+import { Loading } from "./Showcase";
 
 const MODEL = "/models/laptop.glb";
 const W = 1600, H = 1000;

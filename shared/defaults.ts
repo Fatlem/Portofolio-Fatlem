@@ -140,8 +140,8 @@ export const defaults: Content = {
     name: "Faathir El Tasleem",
     profession: "Creative Developer & Frontend Developer",
     headline: "Building Digital Experiences That Feel Different.",
-    intro: "I design and develop modern digital experiences through creative interfaces, interactive technologies, and thoughtful design.",
-    photo: "/images/profile.webp",
+    intro: "Saya merancang antarmuka dan menulis kode untuk website, aplikasi, dan game di Roblox.",
+    photo: "/images/faathir.jpg",
     portrait: "/images/wisuda.webp",
     about_lead: "Saya merupakan seorang developer yang memiliki ketertarikan pada pengembangan website, frontend development, UI/UX, dan teknologi interaktif.",
     about_body:

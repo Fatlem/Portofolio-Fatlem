@@ -1,3 +1,4 @@
+import "./portfolio.css";
 import { useAnimate, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";

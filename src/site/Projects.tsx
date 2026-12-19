@@ -1,3 +1,4 @@
+import { Showcase } from "./Showcase";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
@@ -12,10 +13,10 @@ const span = (i: number, total: number) => (i === total - 1 && total % 2 ? "md:c
 
 function Card({ p, i, total }: { p: Project; i: number; total: number }) {
   return (
-    <motion.article layout="position" initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.85, ease, delay: (i % 2) * 0.09 }}
+    <motion.article layout="position" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.85, ease, delay: (i % 2) * 0.09 }}
       className={`group relative ${span(i, total)}`}>
       <div data-cursor className={`aspect-[16/10] overflow-hidden rounded-lg bg-lifted ${i === total - 1 && total % 2 ? "md:aspect-[21/10]" : ""}`}>
-        <Cover project={p} className="transition-transform duration-1000 ease-out group-hover:scale-[1.045]" />
+        <Cover project={p} className="transition-transform duration-1000 ease-out group-hover:scale-[1.03]" />
       </div>
       <div className="mt-5 flex flex-col items-start justify-between gap-x-6 gap-y-3 lg:flex-row">
         <div>
@@ -25,7 +26,7 @@ function Card({ p, i, total }: { p: Project; i: number; total: number }) {
           <p className="mt-2 max-w-xl">{p.summary}</p>
           <p className="mt-3 text-[16px] text-muted">{[p.category, ...p.tech].join(", ")}</p>
         </div>
-        <span aria-hidden className="flex shrink-0 items-center gap-1 font-semibold text-accent lg:mt-1">View Project <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" /></span>
+        <span aria-hidden className="flex shrink-0 items-center gap-1 font-semibold text-accent lg:mt-1">Lihat proyek <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" /></span>
       </div>
     </motion.article>
   );
@@ -56,7 +57,7 @@ export function Projects() {
         setHot(inside);
       }}
       onPointerLeave={() => setHot(false)}>
-      <TextReveal text="Selected Projects" className="h2" />
+      <div className="flex flex-wrap items-center justify-between gap-5"><TextReveal text="Proyek pilihan" className="h2" /><Showcase /></div>
       <div role="group" aria-label="Filter project" className="-mx-5 mt-8 flex gap-1 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 md:mt-12">
         {cats.map((c) => (
           <button key={c} type="button" aria-pressed={c === current} onClick={() => setCat(c)} className={`relative min-h-11 shrink-0 px-5 font-semibold transition-colors ${c === current ? "text-ground" : "hover:text-accent"}`}>
