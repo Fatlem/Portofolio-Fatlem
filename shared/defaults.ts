@@ -33,9 +33,18 @@ const projects = withId([
   project({
     title: "Mount Yukihana", slug: "mount-yukihana", category: "Game", role: "Roblox Developer", featured: true,
     tech: ["Roblox Studio", "Lua"],
+    thumbnail: "/images/projects/mount-yukihana.png",
+    demo_url: "https://www.roblox.com/games/89503386658457/Mount-Yukihana",
     summary: "Map pendakian Roblox dengan sistem checkpoint, summit, dan anti-cheat.",
     description:
       "Map pendakian gunung di Roblox. Pemain naik dari satu checkpoint ke checkpoint berikutnya sampai puncak.\n\nUrutan checkpoint diperiksa di server, sehingga pemain yang melompati jalur tidak bisa mencatat summit. Progres pemain disimpan dengan DataStore.",
+  }),
+  project({
+    title: "Serenity Isles", slug: "serenity-isles", category: "Game", role: "Roblox Developer", featured: true,
+    tech: ["Roblox Studio", "Lua"], thumbnail: "/images/projects/serenity-isles.png",
+    demo_url: "https://www.roblox.com/games/123120851083694/Serenity-Isles",
+    summary: "Pulau di Roblox untuk memancing, berburu spot foto, dan mengobrol bersama teman.",
+    description: "Di Serenity Isles, pemain bisa mengoleksi berbagai jenis ikan atau berjalan bersama teman mencari latar foto di sekitar kincir angin dan pepohonan berbunga. Map ini masih dalam tahap beta.",
   }),
   project({
     title: "Filmmaker Portfolio", slug: "filmmaker-portfolio", category: "Web App", featured: true, tech: ["React.js", "Three.js", "Vite", "Sanity CMS", "Lenis"], thumbnail: img("filmmaker-portfolio"),

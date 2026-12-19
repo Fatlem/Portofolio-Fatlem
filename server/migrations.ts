@@ -162,4 +162,30 @@ export const migrations: { id: string; up: string[]; seed?: boolean; run?: (db: 
       }
     },
   },
+  {
+    id: "004_roblox_maps",
+    up: [],
+    run: async (db) => {
+      const yukihana = defaults.projects.find(p => p.slug === "mount-yukihana")!;
+      const serenity = defaults.projects.find(p => p.slug === "serenity-isles")!;
+      // Pertahankan foto dan galeri khusus yang sudah dipilih di CMS.
+      for (const map of [yukihana, serenity]) {
+        const [existing] = await db.query<{ id: number }>(
+          "select id from projects where slug = $1 or demo_url = $2 order by (slug = $1) desc limit 1",
+          [map.slug, map.demo_url],
+        );
+        if (existing) {
+          await db.query(
+            "update projects set demo_url = $1, thumbnail = coalesce(nullif(thumbnail, ''), $2), gallery = case when gallery = '[]'::jsonb then $3::text::jsonb else gallery end where id = $4",
+            [map.demo_url, map.thumbnail, JSON.stringify(map.gallery), existing.id],
+          );
+        } else {
+          const [prev] = await db.query<{ position: number }>("select position from projects where slug = $1", [yukihana.slug]);
+          const position = prev ? prev.position + 1 : 2;
+          await db.query("update projects set position = position + 1 where position >= $1", [position]);
+          await insertRow(db, "projects", map, position);
+        }
+      }
+    },
+  },
 ];

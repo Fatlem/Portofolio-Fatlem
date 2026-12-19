@@ -15,7 +15,7 @@ function Card({ p, i, total }: { p: Project; i: number; total: number }) {
   return (
     <motion.article layout="position" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.85, ease, delay: (i % 2) * 0.09 }}
       className={`group relative ${span(i, total)}`}>
-      <div data-cursor className={`aspect-[16/10] overflow-hidden rounded-lg bg-lifted ${i === total - 1 && total % 2 ? "md:aspect-[21/10]" : ""}`}>
+      <div data-cursor className={`${p.demo_url.startsWith("https://www.roblox.com/games/") ? "aspect-video" : "aspect-[16/10]"} overflow-hidden rounded-lg bg-lifted ${i === total - 1 && total % 2 && !p.demo_url.startsWith("https://www.roblox.com/games/") ? "md:aspect-[21/10]" : ""}`}>
         <Cover project={p} className="transition-transform duration-1000 ease-out group-hover:scale-[1.03]" />
       </div>
       <div className="mt-5 flex flex-col items-start justify-between gap-x-6 gap-y-3 lg:flex-row">

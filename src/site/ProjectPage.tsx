@@ -36,7 +36,7 @@ export function ProjectPage() {
             </dl>
             {(p.demo_url || p.repo_url) && (
               <div className="mt-8 flex flex-wrap gap-3">
-                {p.demo_url && <Magnetic><a href={p.demo_url} target="_blank" rel="noopener noreferrer" className="btn-accent">Buka website <ArrowUpRight size={18} aria-hidden /></a></Magnetic>}
+                {p.demo_url && <Magnetic><a href={p.demo_url} target="_blank" rel="noopener noreferrer" className="btn-accent">{p.demo_url.startsWith("https://www.roblox.com/games/") ? "Main di Roblox" : "Buka website"} <ArrowUpRight size={18} aria-hidden /></a></Magnetic>}
                 {p.repo_url && <Magnetic><a href={p.repo_url} target="_blank" rel="noopener noreferrer" className="btn-quiet"><SocialIcon name="github" /> Kode di GitHub</a></Magnetic>}
               </div>
             )}

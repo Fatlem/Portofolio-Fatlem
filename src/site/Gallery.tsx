@@ -15,7 +15,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
           return (
             <li key={src + i} className={wide ? "sm:col-span-2" : ""}>
               <button type="button" onClick={() => setOpen(i)} aria-label={`Perbesar foto ${i + 1} dari ${images.length}`} className="group block w-full overflow-hidden rounded-lg">
-                <ImageReveal src={src} eager={i === 0} alt={`Tampilan ${title}, foto ${i + 1}`} className={`aspect-[16/10] bg-lifted ${wide && i > 0 ? "sm:aspect-[21/10]" : ""}`} imgClass="object-top" />
+                <ImageReveal src={src} eager={i === 0} alt={`Tampilan ${title}, foto ${i + 1}`} className={`${/^\/images\/projects\/(mount-yukihana|serenity-isles)/.test(src) ? "aspect-video" : "aspect-[16/10]"} bg-lifted ${wide && i > 0 ? "sm:aspect-[21/10]" : ""}`} imgClass="object-top" />
               </button>
             </li>
           );

@@ -23,8 +23,15 @@ export const details: Record<string, { gallery: string[]; features: { title: str
       { title: "Jujur soal batasannya", text: "Halaman deteksi menjelaskan cara kerja sistem dan mengingatkan bahwa hasilnya bukan pengganti diagnosis dokter." },
     ],
   },
+  "serenity-isles": {
+    gallery: ["/images/projects/serenity-isles.png"],
+    features: [
+      { title: "Memancing", text: "Pemain bisa menangkap dan mengoleksi berbagai jenis ikan." },
+      { title: "Spot foto", text: "Pemain bisa berfoto bersama di taman atau di depan kincir angin." },
+    ],
+  },
   "mount-yukihana": {
-    gallery: [],
+    gallery: ["mount-yukihana", "mount-yukihana-2", "mount-yukihana-3", "mount-yukihana-4", "mount-yukihana-5"].map(name => "/images/projects/" + name + ".png"),
     features: [
       { title: "Checkpoint diperiksa server", text: "Urutan checkpoint divalidasi di server, jadi jalur tidak bisa dilompati." },
       { title: "Progres tersimpan", text: "Checkpoint dan summit pemain disimpan dengan DataStore." },
