@@ -31,8 +31,8 @@ export function Skills() {
   return (
     <section id="skills" className="bg-raised py-24 md:py-40">
       <div className="wrap">
-        <TextReveal text="Keahlian dan alat" className="h2" />
-        <Reveal i={1}><p className="mt-6 max-w-xl text-lg">Pilih satu teknologi untuk melihat project yang benar-benar memakainya. Panjang garis dihitung dari jumlah project, bukan perkiraan.</p></Reveal>
+        <TextReveal text="Skills and tools" className="h2" />
+        <Reveal i={1}><p className="mt-6 max-w-xl text-lg">Select a tool to see where I’ve used it. Longer bars mean more projects.</p></Reveal>
         <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-8">
           <div className="grid gap-10 lg:col-span-7">
             {groups.map((g) => (
@@ -72,8 +72,8 @@ export function Skills() {
                 <motion.div key={active.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.45, ease }}>
                   <p className="display text-[clamp(2rem,3.6vw,3.5rem)]">{active.name}</p>
                   <p className="mt-3 text-lg">
-                    {use.projects.length > 0 ? `Dipakai di ${use.projects.length} dari ${projects.length} project di portfolio ini.`
-                      : use.jobs.length > 0 ? "Dipakai dalam pekerjaan berikut." : "Bagian dari perangkat kerja saya, belum ditandai di project tertentu."}
+                    {use.projects.length > 0 ? `Used in ${use.projects.length} of my ${projects.length} projects.`
+                      : use.jobs.length > 0 ? "I’ve used this in the following roles." : "I use this tool in my workflow. No projects are tagged with it yet."}
                   </p>
                   {use.projects.length > 0 && (
                     <ul className="mt-6 grid gap-2">

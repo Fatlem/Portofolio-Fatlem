@@ -29,15 +29,15 @@ export function Hero() {
           </h1>
           <p className="intro-text">{profile.intro}</p>
           <div className="intro-actions">
-            <Magnetic><Link to="/#projects" className="btn-accent">Lihat proyek <ArrowDownRight size={20}/></Link></Magnetic>
-            {profile.cv && <Magnetic><a href={profile.cv} download className="btn-quiet">Unduh CV <Download size={17}/></a></Magnetic>}
+            <Magnetic><Link to="/#projects" className="btn-accent">View projects <ArrowDownRight size={20}/></Link></Magnetic>
+            {profile.cv && <Magnetic><a href={profile.cv} download className="btn-quiet">Download CV <Download size={17}/></a></Magnetic>}
           </div>
         </div>
         <motion.div className="intro-art" style={still ? {} : {x,y}}><Portrait /></motion.div>
       </div>
       <div className="intro-foot">
         <div className="flex">{settings.socials.map(s=><a key={s.url} href={s.url} {...external(s.url)} aria-label={s.label}><SocialIcon name={s.icon}/></a>)}</div>
-        <Link to="/#about" className="scroll-link"><ArrowDown size={16}/>Tentang saya</Link>
+        <Link to="/#about" className="scroll-link"><ArrowDown size={16}/>About me</Link>
         {profile.location && <span><MapPin size={16}/>{profile.location}</span>}
       </div>
     </section>

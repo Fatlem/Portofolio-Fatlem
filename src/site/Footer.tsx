@@ -15,7 +15,7 @@ export function Footer() {
           <p>{settings.footer_text}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {settings.socials.map((s) => <li key={s.url}><a href={s.url} {...external(s.url)} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{s.label}</a></li>)}
-            <li><Link to="/#home" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Kembali ke atas</Link></li>
+            <li><Link to="/#home" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Back to top</Link></li>
           </ul>
         </div>
       </div>

@@ -32,6 +32,6 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       clearTimeout(timeout);
     };
   }, []);
-  if (!content) return <div className="grid min-h-svh place-items-center text-muted" role="status">Memuat portfolio…</div>;
+  if (!content) return <div className="grid min-h-svh place-items-center text-muted" role="status">Loading portfolio…</div>;
   return <Ctx.Provider value={content}>{children}</Ctx.Provider>;
 }

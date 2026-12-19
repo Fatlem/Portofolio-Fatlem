@@ -18,9 +18,9 @@ function Viewer({ cert, close }: { cert: Certificate; close: () => void }) {
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4, ease }} className="overflow-hidden rounded-lg bg-raised">
         <div className="flex items-start justify-between gap-4 p-5">
           <p className="font-semibold">{cert.title}</p>
-          <button type="button" onClick={close} aria-label="Tutup" className="-m-2 grid h-11 w-11 shrink-0 place-items-center"><X /></button>
+          <button type="button" onClick={close} aria-label="Close" className="-m-2 grid h-11 w-11 shrink-0 place-items-center"><X /></button>
         </div>
-        <img src={cert.image} alt={`Sertifikat ${cert.title}`} className="max-h-[76vh] w-full object-contain" />
+        <img src={cert.image} alt={`Certificate for ${cert.title}`} className="max-h-[76vh] w-full object-contain" />
       </motion.div>
     </dialog>
   );
@@ -36,8 +36,8 @@ export function Certificates() {
     <section id="certificates" className="bg-raised py-24 md:py-40">
       <div className="wrap">
         <div className="cert-heading">
-          <TextReveal text="Sertifikat" className="h2" />
-          <p>{certificates.length} sertifikat kompetensi, pelatihan, dan penghargaan</p>
+          <TextReveal text="Certificates" className="h2" />
+          <p>{certificates.length} professional certifications, courses, and awards</p>
         </div>
         <ul className="credential-list" id="credential-list">
           <AnimatePresence initial={false}>
@@ -59,7 +59,7 @@ export function Certificates() {
               );
               return (
                 <motion.li key={c.id} initial={{ y: 12 }} animate={{ y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }}>
-                  {c.image ? <button type="button" onClick={() => setOpen(c)} aria-label={`Buka sertifikat ${c.title}`} className="credential">{body}</button> : <div className="credential">{body}</div>}
+                  {c.image ? <button type="button" onClick={() => setOpen(c)} aria-label={`Open certificate ${c.title}`} className="credential">{body}</button> : <div className="credential">{body}</div>}
                 </motion.li>
               );
             })}
@@ -71,7 +71,7 @@ export function Certificates() {
               onClick={() => {
                 if (all) document.getElementById("certificates")?.scrollIntoView();
                 setAll(!all);
-              }}>{all ? "Tampilkan lebih sedikit" : "Lihat semua sertifikat"}</button>
+              }}>{all ? "Show fewer" : "View all certificates"}</button>
           </div>
         )}
       </div>

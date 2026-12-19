@@ -251,7 +251,7 @@ export default function Laptop(props: Props) {
     return () => document.removeEventListener("visibilitychange", on);
   }, []);
   return (
-    <div ref={box} className="absolute inset-0" role="img" aria-label="Laptop 3D yang menampilkan portfolio dan project Faathir">
+    <div ref={box} className="absolute inset-0" role="img" aria-label="3D laptop showing Faathir’s projects">
       <Canvas
         dpr={[1, 1.75]} camera={{ position: [0, 0, 9], fov: 28 }}
         frameloop={props.still ? "demand" : visible && tab ? "always" : "never"}

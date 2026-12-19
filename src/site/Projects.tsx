@@ -26,7 +26,7 @@ function Card({ p, i, total }: { p: Project; i: number; total: number }) {
           <p className="mt-2 max-w-xl">{p.summary}</p>
           <p className="mt-3 text-[16px] text-muted">{[p.category, ...p.tech].join(", ")}</p>
         </div>
-        <span aria-hidden className="flex shrink-0 items-center gap-1 font-semibold text-accent lg:mt-1">Lihat proyek <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" /></span>
+        <span aria-hidden className="flex shrink-0 items-center gap-1 font-semibold text-accent lg:mt-1">View project <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" /></span>
       </div>
     </motion.article>
   );
@@ -34,11 +34,11 @@ function Card({ p, i, total }: { p: Project; i: number; total: number }) {
 
 export function Projects() {
   const { projects } = useContent();
-  const [cat, setCat] = useState("Unggulan");
+  const [cat, setCat] = useState("Featured");
   const featured = projects.filter((p) => p.featured);
-  const cats = [...(featured.length ? ["Unggulan"] : []), "Semua", ...new Set(projects.map((p) => p.category))];
+  const cats = [...(featured.length ? ["Featured"] : []), "All", ...new Set(projects.map((p) => p.category))];
   const current = cats.includes(cat) ? cat : cats[0];
-  const list = current === "Semua" ? projects : current === "Unggulan" ? featured : projects.filter((p) => p.category === current);
+  const list = current === "All" ? projects : current === "Featured" ? featured : projects.filter((p) => p.category === current);
 
   // Kursor khusus hanya di atas gambar project, dan hanya untuk mouse.
   const fine = useMedia("(hover: hover) and (pointer: fine)");
@@ -57,8 +57,8 @@ export function Projects() {
         setHot(inside);
       }}
       onPointerLeave={() => setHot(false)}>
-      <div className="flex flex-wrap items-center justify-between gap-5"><TextReveal text="Proyek pilihan" className="h2" /><Showcase /></div>
-      <div role="group" aria-label="Filter project" className="-mx-5 mt-8 flex gap-1 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 md:mt-12">
+      <div className="flex flex-wrap items-center justify-between gap-5"><TextReveal text="Selected projects" className="h2" /><Showcase /></div>
+      <div role="group" aria-label="Filter projects" className="-mx-5 mt-8 flex gap-1 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 md:mt-12">
         {cats.map((c) => (
           <button key={c} type="button" aria-pressed={c === current} onClick={() => setCat(c)} className={`relative min-h-11 shrink-0 px-5 font-semibold transition-colors ${c === current ? "text-ground" : "hover:text-accent"}`}>
             {c === current && <motion.span layoutId="filter" className="absolute inset-0 rounded-full bg-accent" transition={{ duration: 0.45, ease }} />}
@@ -71,12 +71,12 @@ export function Projects() {
           {list.map((p, i) => <Card key={`${current}-${p.id}`} p={p} i={i} total={list.length} />)}
         </AnimatePresence>
       </div>
-      {list.length === 0 && <p className="mt-10 text-lg">Belum ada project di kategori ini.</p>}
-      {current === "Unggulan" && projects.length > featured.length && (
-        <div className="mt-16 md:mt-24"><Magnetic><button type="button" className="btn-quiet" onClick={() => { setCat("Semua"); document.getElementById("projects")?.scrollIntoView(); }}>Lihat semua {projects.length} project</button></Magnetic></div>
+      {list.length === 0 && <p className="mt-10 text-lg">No projects in this category yet.</p>}
+      {current === "Featured" && projects.length > featured.length && (
+        <div className="mt-16 md:mt-24"><Magnetic><button type="button" className="btn-quiet" onClick={() => { setCat("All"); document.getElementById("projects")?.scrollIntoView(); }}>View all {projects.length} projects</button></Magnetic></div>
       )}
       <motion.div aria-hidden style={{ x, y }} className="pointer-events-none fixed left-0 top-0 z-40">
-        <motion.span initial={false} animate={{ scale: hot ? 1 : 0 }} transition={{ duration: 0.35, ease }} className="-ml-12 -mt-12 grid h-24 w-24 place-items-center rounded-full bg-ink font-semibold text-ground">Lihat</motion.span>
+        <motion.span initial={false} animate={{ scale: hot ? 1 : 0 }} transition={{ duration: 0.35, ease }} className="-ml-12 -mt-12 grid h-24 w-24 place-items-center rounded-full bg-ink font-semibold text-ground">View</motion.span>
       </motion.div>
     </section>
   );

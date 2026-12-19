@@ -1,10 +1,10 @@
 import type { Experience } from "../../shared/schema";
 
-const month = new Intl.DateTimeFormat("id-ID", { month: "short", year: "numeric" });
+const month = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" });
 const one = (v: string) => (v.length === 7 ? month.format(new Date(`${v}-15`)) : v);
 
 export function periodOf(e: Pick<Experience, "start" | "end" | "current">) {
-  const end = e.current ? "Sekarang" : e.end && one(e.end);
+  const end = e.current ? "Present" : e.end && one(e.end);
   return [e.start && one(e.start), end].filter(Boolean).join(" – ");
 }
 export const when = (iso: string) => new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));

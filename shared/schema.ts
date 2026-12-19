@@ -99,11 +99,12 @@ export const settingsSchema = z.object({
   socials: z.array(z.object({ label: required(40), url: link, icon: z.enum(SOCIAL_ICONS) })).max(12),
 });
 
+const messageText = (max: number) => z.string().trim().max(max, `Use at most ${max} characters.`);
 export const messageSchema = z.object({
-  name: required(100),
-  email: required(160).email("Format email belum benar"),
-  subject: text(160).default(""),
-  body: required(4000).pipe(z.string().min(10, "Tulis minimal 10 karakter")),
+  name: messageText(100).min(1, "Enter your name."),
+  email: messageText(160).min(1, "Enter your email address.").email("Enter a valid email address."),
+  subject: messageText(160).default(""),
+  body: messageText(4000).min(10, "Write at least 10 characters."),
   /** Honeypot: manusia tidak melihat kolom ini, bot biasanya mengisinya. */
   website: z.string().max(200).default(""),
 });

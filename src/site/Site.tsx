@@ -63,7 +63,7 @@ function Shell() {
   return (
     <>
       <Head />
-      <a href="#main" className="btn-accent fixed left-4 top-4 z-[80] -translate-y-24 focus:translate-y-0">Langsung ke konten</a>
+      <a href="#main" className="btn-accent fixed left-4 top-4 z-[80] -translate-y-24 focus:translate-y-0">Skip to content</a>
       <Header pathname={shown.pathname} />
       <Routes location={shown}>
         <Route path="/" element={<Home />} />

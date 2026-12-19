@@ -41,9 +41,9 @@ function Form() {
         return setState("sent");
       }
       if (body.fields) { setErrors(body.fields); focusFirst(body.fields); }
-      setFail(res.status === 429 || res.status === 422 ? body.error : "Pesan belum terkirim karena server sedang tidak bisa dihubungi.");
+      setFail(res.status === 429 ? "Too many messages. Try again in an hour." : res.status === 422 ? "Check the highlighted fields." : "The server is unavailable. Please try again later.");
     } catch {
-      setFail("Pesan belum terkirim. Periksa koneksi internet kamu.");
+      setFail("Message not sent. Check your connection and try again.");
     }
     setState("idle");
   }
@@ -51,34 +51,37 @@ function Form() {
   if (state === "sent") {
     return (
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} role="status" className="rounded-lg bg-ground p-8 text-ink md:p-12">
-        <p className="h3 text-3xl">Pesan terkirim.</p>
-        <p className="mt-3 text-lg">Terima kasih. Saya akan membalas lewat email kamu.</p>
-        <button type="button" className="btn-quiet mt-8" onClick={() => setState("idle")}>Kirim pesan lain</button>
+        <p className="h3 text-3xl">Message sent.</p>
+        <p className="mt-3 text-lg">Thanks for reaching out. I’ll reply by email.</p>
+        <button type="button" className="btn-quiet mt-8" onClick={() => setState("idle")}>Send another message</button>
       </motion.div>
     );
   }
-  const field = (k: Key, label: string, props: { type?: string; autoComplete?: string; area?: boolean; optional?: boolean } = {}) => {
-    const { area, optional, ...rest } = props;
+  const field = (k: Key, label: string, props: { placeholder: string; hint?: string; type?: string; autoComplete?: string; area?: boolean; optional?: boolean }) => {
+    const { area, optional, hint: help, ...rest } = props;
+    const hint = errors[k] === help ? undefined : help;
+    const description = [hint && id + k + "-hint", errors[k] && id + k + "-e"].filter(Boolean).join(" ");
     const Tag = area ? "textarea" : "input";
     return (
       <div className={area || k === "subject" ? "sm:col-span-2" : ""}>
-        <label htmlFor={id + k} className="font-semibold">{label}{optional && " (opsional)"}</label>
-        <Tag id={id + k} name={k} value={v[k]} {...rest} {...(area ? { rows: 5 } : {})} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `${id + k}-e` : undefined}
+        <label htmlFor={id + k} className="font-semibold">{label}{optional && " (optional)"}</label>
+        <Tag id={id + k} name={k} value={v[k]} {...rest} {...(area ? { rows: 5 } : {})} aria-invalid={!!errors[k]} aria-required={!optional} aria-describedby={description || undefined}
           onChange={(e: { target: { value: string } }) => { set({ ...v, [k]: e.target.value }); if (errors[k]) setErrors(({ [k]: _, ...r }) => r); }}
-          className="mt-2 block min-h-12 w-full rounded-md border-2 border-transparent bg-lifted px-4 py-3 text-ink transition-colors focus:border-accent focus:outline-none aria-[invalid=true]:border-danger" />
+          className="mt-2 block min-h-12 w-full rounded-md border-2 border-transparent bg-lifted px-4 py-3 text-ink placeholder:text-[#bdb6ae] transition-colors focus:border-accent focus:outline-none aria-[invalid=true]:border-danger" />
+        {hint && <p id={id + k + "-hint"} className="mt-1.5 text-sm leading-snug text-[#c8c1b9]">{hint}</p>}
         {errors[k] && <p id={`${id + k}-e`} className="mt-1.5 text-[15px] font-medium text-danger">{errors[k]}</p>}
       </div>
     );
   };
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-5 rounded-lg bg-ground p-6 text-ink sm:grid-cols-2 md:p-10">
-      {field("name", "Nama", { autoComplete: "name" })}
-      {field("email", "Email", { type: "email", autoComplete: "email" })}
-      {field("subject", "Tentang apa", { optional: true })}
-      {field("body", "Pesan", { area: true })}
+      {field("name", "Name", { autoComplete: "name", placeholder: "Raka Putra" })}
+      {field("email", "Email", { type: "email", autoComplete: "email", placeholder: "raka@example.com", hint: "I’ll reply to this address." })}
+      {field("subject", "Subject", { optional: true, placeholder: "Coffee shop website" })}
+      {field("body", "Message", { area: true, placeholder: "Hi Faathir, I’d like a website where customers can browse our menu and place orders. Could we discuss the details?", hint: "Write at least 10 characters." })}
       <div aria-hidden className="absolute -left-[9999px]"><label>Website<input name="website" tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set({ ...v, website: e.target.value })} /></label></div>
-      {fail && <p role="alert" className="font-medium text-danger sm:col-span-2">{fail}{mail && <> Kamu juga bisa <a href={mail} className="underline">kirim lewat email</a>.</>}</p>}
-      <div className="sm:col-span-2"><Magnetic><button type="submit" disabled={state === "busy"} className="btn-accent">{state === "busy" ? "Mengirim…" : "Kirim pesan"} <Send size={18} aria-hidden /></button></Magnetic></div>
+      {fail && <p role="alert" className="font-medium text-danger sm:col-span-2">{fail}{mail && <> You can also <a href={mail} className="underline">email me directly</a>.</>}</p>}
+      <div className="sm:col-span-2"><Magnetic><button type="submit" disabled={state === "busy"} className="btn-accent">{state === "busy" ? "Sending…" : "Send message"} <Send size={18} aria-hidden /></button></Magnetic></div>
     </form>
   );
 }

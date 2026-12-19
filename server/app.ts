@@ -1,3 +1,4 @@
+import { publicEnglish } from "./publicEnglish";
 import { randomUUID } from "node:crypto";
 import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
@@ -58,7 +59,8 @@ export function createApp({ connect, env, local }: Options) {
       list("skills"), list("experiences"), list("certificates"),
     ]);
     const one = Object.fromEntries(singles.map((s) => [s.key, s.value]));
-    return { profile: one.profile, settings: one.settings, projects, skills, experiences, certificates } as unknown as Content;
+    const content = { profile: one.profile, settings: one.settings, projects, skills, experiences, certificates } as unknown as Content;
+    return includeDrafts ? content : publicEnglish(content);
   }
 
   const app = new Hono<Env>();
